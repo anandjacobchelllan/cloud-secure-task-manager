@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+
+    <style>
+
+        body{
+            background:#0f172a;
+            font-family:Arial;
+            color:white;
+            padding:40px;
+        }
+
+        h1{
+            color:#38bdf8;
+        }
+
+        .task-box{
+            background:#1e293b;
+            padding:20px;
+            border-radius:12px;
+            margin-top:20px;
+        }
+
+        input{
+            width:70%;
+            padding:12px;
+            border:none;
+            border-radius:8px;
+        }
+
+        button{
+            padding:12px 20px;
+            border:none;
+            border-radius:8px;
+            background:#38bdf8;
+            cursor:pointer;
+        }
+
+        ul{
+            margin-top:20px;
+            padding:0;
+        }
+
+        li{
+            background:#334155;
+            padding:15px;
+            margin-top:10px;
+            border-radius:8px;
+            list-style:none;
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+        }
+
+        a{
+            color:red;
+            text-decoration:none;
+            font-weight:bold;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <h1>Task Dashboard 🚀</h1>
+    
+    <a href="/logout" style="
+background:red;
+padding:10px 20px;
+border-radius:8px;
+color:white;
+text-decoration:none;
+float:right;
+">
+Logout
+</a>
+
+    <div class="task-box">
+
+        <form method="POST">
+
+            <input type="text" name="content" placeholder="Enter New Task" required>
+
+            <button type="submit">Add Task</button>
+
+        </form>
+
+        <ul>
+
+            {% for task in tasks %}
+
+            <li>
+
+                {% if task.completed %}
+    <s>{{ task.content }}</s>
+{% else %}
+    {{ task.content }}
+{% endif %}
+
+                <a href="/delete/{{ task.id }}">Delete</a>
+
+                <a href="/complete/{{ task.id }}">Complete</a>
+
+                <a href="/edit/{{ task.id }}">Edit</a>
+
+            </li>
+
+            {% endfor %}
+
+        </ul>
+
+    </div>
+
+</body>
+</html>
